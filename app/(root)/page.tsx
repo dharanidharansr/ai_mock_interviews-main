@@ -13,9 +13,21 @@ import {
 async function Home() {
   const user = await getCurrentUser();
 
+  // If user is not authenticated, redirect to sign-in
+  if (!user) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-screen">
+        <p className="text-lg mb-4">Please sign in to continue</p>
+        <Link href="/sign-in">
+          <Button>Sign In</Button>
+        </Link>
+      </div>
+    );
+  }
+
   const [userInterviews, allInterview] = await Promise.all([
-    getInterviewsByUserId(user?.id!),
-    getLatestInterviews({ userId: user?.id! }),
+    getInterviewsByUserId(user.id),
+    getLatestInterviews({ userId: user.id }),
   ]);
 
   const hasPastInterviews = userInterviews?.length! > 0;
